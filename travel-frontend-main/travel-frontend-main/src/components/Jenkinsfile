@@ -1,0 +1,41 @@
+pipeline {
+    agent any  // Runs on any available Jenkins agent
+
+    tools {
+        nodejs 'NodeJS' // Name configured in Jenkins Global Tools
+    }
+
+    stages {
+        stage('Checkout') {
+            steps {
+                git 'https://github.com/your-username/your-frontend-repo.git'
+            }
+        }
+
+        stage('Install Dependencies') {
+            steps {
+                sh 'npm install'
+            }
+        }
+
+        stage('Build Frontend') {
+            steps {
+                // React/Vue: npm run build
+                // Angular: ng build --prod
+                sh 'npm run build'
+            }
+        }
+
+        stage('Deploy') {
+            steps {
+                // Copy build files to web server
+                // For local server
+                sh '''
+                sudo cp -r build/* /var/www/html/
+                sudo systemctl restart nginx
+                '''
+                // Or for remote server use scp/rsync
+            }
+        }
+    }
+}
